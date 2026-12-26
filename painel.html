@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel — Studio Sarah Novaes Beauty</title>
+  <meta name="description" content="Painel da profissional para gerenciar disponibilidade e agenda.">
+  <meta name="theme-color" content="#d85a8c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Painel Sarah">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest-painel.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,ital,wght@9..144,500;9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/painel.css?v=20260410v">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3c2.5 0 4.5 2 4.5 4.5S14.5 12 12 12 7.5 10 7.5 7.5 9.5 3 12 3Z" stroke="currentColor" stroke-width="1.5"/><path d="M5 20.5c0-3.6 3.1-6.5 7-6.5s7 2.9 7 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-name">Sarah Novaes <span>Beauty</span></p>
+          <p class="brand-sub">Painel da profissional</p>
+        </div>
+        <button class="icon-btn" id="btnLogout" type="button" aria-label="Sair" title="Sair" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- LOGIN -->
+    <main class="screen screen-login" id="screenLogin">
+      <div class="container">
+        <div class="hero-card">
+          <p class="eyebrow">Área exclusiva</p>
+          <h1 class="title">Seu <span class="accent">painel</span></h1>
+          <p class="lead">Gerencie seus dias, horários e disponibilidade. As alterações aparecem no agendamento do site neste aparelho.</p>
+        </div>
+
+        <section class="card">
+          <label class="label" for="pinInput">PIN de acesso</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <input id="pinInput" class="input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="current-password" placeholder="Digite seu PIN">
+            <button class="toggle-pin" id="togglePin" type="button" aria-label="Mostrar PIN">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+          <p class="hint">PIN padrão: <strong>1234</strong> (você pode trocar depois em Configurações).</p>
+          <p class="feedback" id="loginFeedback" aria-live="polite"></p>
+          <button class="btn primary btn-full" id="btnLogin" type="button">
+            <span>Entrar no painel</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </section>
+
+        <p class="foot-note">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true" style="vertical-align:-2px"><path d="M12 3 4 6.5V11c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6.5L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Acesso local neste aparelho.
+        </p>
+      </div>
+    </main>
+
+    <!-- PAINEL -->
+    <main class="screen screen-panel" id="screenPanel" hidden>
+      <div class="container">
+
+        <section class="summary-grid" aria-label="Resumo">
+          <div class="summary-card">
+            <p class="summary-label">Dias ativos</p>
+            <p class="summary-value" id="sumDays">—</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Intervalo</p>
+            <p class="summary-value" id="sumSlot">—</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Bloqueios</p>
+            <p class="summary-value" id="sumBlocked">—</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Disponibilidade</p>
+              <h2 class="card-title">Dias & horários</h2>
+              <p class="card-desc">Defina quando você atende. Isso limita as datas/horários do agendamento no site.</p>
+            </div>
+          </div>
+          <div class="days-list" id="daysList"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Agenda</p>
+              <h2 class="card-title">Intervalo entre horários</h2>
+              <p class="card-desc">De quanto em quanto tempo aparecem os horários para a cliente.</p>
+            </div>
+          </div>
+          <div class="slot-options" id="slotOptions">
+            <button type="button" class="chip" data-slot="30">30 min</button>
+            <button type="button" class="chip" data-slot="40">40 min</button>
+            <button type="button" class="chip" data-slot="60">1 hora</button>
+            <button type="button" class="chip" data-slot="90">1h30</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Folgas & bloqueios</p>
+              <h2 class="card-title">Bloquear datas</h2>
+              <p class="card-desc">Bloqueie um dia específico (feriado, folga, compromisso). A cliente não conseguirá selecionar essa data.</p>
+            </div>
+          </div>
+          <div class="block-row">
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v3M16 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+              <input id="blockDateInput" class="input" type="date">
+            </div>
+            <button class="btn secondary" id="btnBlockDate" type="button">Bloquear</button>
+          </div>
+          <div class="blocked-list" id="blockedList">
+            <p class="empty-note" id="emptyBlocked">Nenhuma data bloqueada.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Segurança</p>
+              <h2 class="card-title">Trocar PIN</h2>
+              <p class="card-desc">Defina um novo PIN (4 a 8 números) para proteger este painel.</p>
+            </div>
+          </div>
+          <div class="pin-row">
+            <input id="newPinInput" class="input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="Novo PIN">
+            <button class="btn secondary" id="btnSavePin" type="button">Salvar PIN</button>
+          </div>
+          <p class="feedback" id="pinFeedback" aria-live="polite"></p>
+        </section>
+
+        <section class="card card-actions">
+          <button class="btn primary btn-full" id="btnSave" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M20 7 9.5 17.5 4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Salvar alterações</span>
+          </button>
+          <div class="actions-row">
+            <button class="btn ghost" id="btnExport" type="button">Copiar backup</button>
+            <button class="btn ghost danger" id="btnReset" type="button">Restaurar padrão</button>
+          </div>
+          <p class="feedback" id="saveFeedback" aria-live="polite"></p>
+          <p class="save-note">Salvo neste aparelho. Abra o site no mesmo aparelho para ver a disponibilidade atualizada no agendamento.</p>
+        </section>
+
+        <section class="card card-install">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">iPhone</p>
+              <h2 class="card-title">Instalar como app</h2>
+              <p class="card-desc">No Safari, toque em <strong>Compartilhar</strong> e depois em <strong>“Adicionar à Tela de Início”</strong> para usar como app.</p>
+            </div>
+          </div>
+          <a class="link-row" href="index.html" target="_blank" rel="noopener">
+            <span class="link-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M14 5h5v5M19 5l-9 9M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span class="link-row-text"><strong>Abrir site</strong><small>Ver o agendamento como a cliente vê</small></span>
+            <span class="link-row-arrow" aria-hidden="true">›</span>
+          </a>
+        </section>
+
+        <footer class="panel-footer">
+          <p>Studio Sarah Novaes Beauty · Trindade - GO</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/agenda-config.js?v=20260410v"></script>
+  <script src="js/painel.js?v=20260410v"></script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('bc_intro_seen_v3') === '1') {
+          document.documentElement.classList.add('intro-seen');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Studio Sarah Novaes Beauty — Cílios e sobrancelhas em Trindade</title>
+  <meta name="description" content="Extensão de cílios, lash lifting, design de sobrancelhas, brow lamination e spa dos lábios. Atendimento com hora marcada em Trindade. Agende pelo WhatsApp.">
+  <meta property="og:title" content="Studio Sarah Novaes Beauty — Cílios e sobrancelhas em Trindade">
+  <meta property="og:description" content="Realce sua beleza natural com cílios, sobrancelhas e spa dos lábios. Atendimento com hora marcada em Trindade. Agende pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="theme-color" content="#fff8fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1218" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,ital,wght@9..144,400;9..144,500;9..144,600;9..144,700;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20260410v">
+  <link rel="stylesheet" href="css/efeitos.css?v=20260410v">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- INTRO OVERLAY -->
+  <div id="introOverlay" class="intro-overlay" aria-label="Bem-vinda ao Studio Sarah Novaes Beauty" aria-hidden="true">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-content">
+      <p class="intro-eyebrow">Studio Sarah Novaes Beauty</p>
+      <div class="intro-butterfly-stage" aria-hidden="true">
+        <div class="butterfly-flight">
+          <svg class="butterfly-svg" viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Borboleta">
+            <defs>
+              <radialGradient id="wingPink" cx="35%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#fff3f8" stop-opacity="0.98"/>
+                <stop offset="45%" stop-color="#f3bfd4" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#c96a93" stop-opacity="0.78"/>
+              </radialGradient>
+              <radialGradient id="wingPinkDeep" cx="40%" cy="35%" r="80%">
+                <stop offset="0%" stop-color="#fce4ee" stop-opacity="0.95"/>
+                <stop offset="50%" stop-color="#e39fbe" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#a85078" stop-opacity="0.8"/>
+              </radialGradient>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6b4458"/>
+                <stop offset="100%" stop-color="#3d2333"/>
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="150%">
+                <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#softGlow)">
+              <g class="wing wing-left">
+                <path d="M68 56 C56 40, 30 18, 16 24 C4 30, 6 48, 18 58 C32 68, 56 62, 68 56 Z" fill="url(#wingPink)" />
+                <path d="M64 55 C52 42, 34 28, 24 34 C16 39, 18 50, 28 56 C40 62, 54 59, 64 54 Z" fill="none" stroke="#fff7fa" stroke-width="0.8" opacity="0.85"/>
+                <circle cx="36" cy="40" r="4.2" fill="#fff8fb" opacity="0.5"/>
+                <path d="M68 60 C56 66, 38 74, 28 86 C22 96, 28 104, 40 100 C54 96, 64 80, 68 66 Z" fill="url(#wingPinkDeep)" />
+                <path d="M64 66 C54 72, 42 80, 36 90 C32 96, 36 98, 46 94 C56 90, 62 78, 66 68 Z" fill="none" stroke="#fdeef4" stroke-width="0.7" opacity="0.8"/>
+                <circle cx="46" cy="84" r="3" fill="#fff8fb" opacity="0.4"/>
+              </g>
+              <g class="wing wing-right">
+                <path d="M72 56 C84 40, 110 18, 124 24 C136 30, 134 48, 122 58 C108 68, 84 62, 72 56 Z" fill="url(#wingPink)" />
+                <path d="M76 55 C88 42, 106 28, 116 34 C124 39, 122 50, 112 56 C100 62, 86 59, 76 54 Z" fill="none" stroke="#fff7fa" stroke-width="0.8" opacity="0.85"/>
+                <circle cx="104" cy="40" r="4.2" fill="#fff8fb" opacity="0.5"/>
+                <path d="M72 60 C84 66, 102 74, 112 86 C118 96, 112 104, 100 100 C86 96, 76 80, 72 66 Z" fill="url(#wingPinkDeep)" />
+                <path d="M76 66 C86 72, 98 80, 104 90 C108 96, 104 98, 94 94 C84 90, 78 78, 74 68 Z" fill="none" stroke="#fdeef4" stroke-width="0.7" opacity="0.8"/>
+                <circle cx="94" cy="84" r="3" fill="#fff8fb" opacity="0.4"/>
+              </g>
+              <g class="butterfly-body">
+                <ellipse cx="70" cy="62" rx="3.2" ry="22" fill="url(#bodyGrad)"/>
+                <ellipse cx="70" cy="54" rx="2.4" ry="8" fill="#7a5064" opacity="0.55"/>
+                <circle cx="70" cy="38" r="3.4" fill="#4a2e3c"/>
+                <path d="M68 36 C63 28, 56 22, 52 18" fill="none" stroke="#5a3a4a" stroke-width="0.9" stroke-linecap="round"/>
+                <path d="M72 36 C77 28, 84 22, 88 18" fill="none" stroke="#5a3a4a" stroke-width="0.9" stroke-linecap="round"/>
+                <circle cx="51.5" cy="17.5" r="1.3" fill="#7a5064"/>
+                <circle cx="88.5" cy="17.5" r="1.3" fill="#7a5064"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="intro-sparkle sp1" aria-hidden="true"></span>
+        <span class="intro-sparkle sp2" aria-hidden="true"></span>
+        <span class="intro-sparkle sp3" aria-hidden="true"></span>
+      </div>
+      <p class="intro-wordmark">Sarah Novaes</p>
+      <p class="intro-wordmark-sub">Beauty Studio</p>
+      <p class="intro-tagline">realando sua beleza natural</p>
+    </div>
+    <button class="intro-skip" type="button" aria-label="Pular introdução" data-intro-skip>Pular</button>
+  </div>
+  <script>
+    (function () {
+      var overlay = document.getElementById('introOverlay');
+      if (!overlay) return;
+      window.__snIntroControlled = true;
+      overlay.dataset.snIntroControlled = '1';
+      var SEEN_KEY = 'bc_intro_seen_v3';
+      var reduced = false;
+      try { reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      var seen = false;
+      try { seen = sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) {}
+      function hardHide() {
+        overlay.classList.remove('is-visible');
+        overlay.classList.add('is-done');
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.style.display = 'none';
+        document.body.classList.remove('intro-lock');
+      }
+      if (seen) { document.documentElement.classList.add('intro-seen'); hardHide(); return; }
+      overlay.classList.add('is-visible');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('intro-lock');
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        document.documentElement.classList.add('intro-seen');
+        try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+        overlay.classList.remove('is-visible');
+        overlay.classList.add('is-done');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('intro-lock');
+        setTimeout(function () { if (overlay.classList.contains('is-done')) overlay.style.display = 'none'; }, 700);
+      }
+      var skip = overlay.querySelector('[data-intro-skip]');
+      function skipIntro(e) { if (e) { e.preventDefault(); e.stopPropagation(); } finish(); }
+      if (skip) {
+        skip.addEventListener('click', skipIntro);
+        skip.addEventListener('pointerup', skipIntro);
+        skip.addEventListener('touchend', skipIntro, { passive: false });
+      }
+      overlay.addEventListener('click', function (e) { if (skip && (e.target === skip || skip.contains(e.target))) return; finish(); });
+      document.addEventListener('keydown', function onKey(e) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { finish(); document.removeEventListener('keydown', onKey); }
+      });
+      var duration = reduced ? 200 : 3200;
+      setTimeout(finish, duration);
+      setTimeout(finish, 5000);
+      window.addEventListener('pageshow', function () { if (done) hardHide(); });
+    })();
+  </script>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="header site-header" id="site-header">
+    <div class="container nav-shell">
+      <a class="brand-mark" href="#inicio" aria-label="Studio Sarah Novaes Beauty - Início">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M16 4c-3 0-5.5 2.4-5.5 5.4 0 1.8.9 3.4 2.3 4.4L16 26l3.2-12.2c1.4-1 2.3-2.6 2.3-4.4C21.5 6.4 19 4 16 4Z" stroke="currentColor" stroke-width="1.2"/><path d="M12.5 9.4c0-1.8 1.5-3 3.5-3" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".7"/></svg>
+        </span>
+        <span class="brand-name">Studio Sarah <span class="brand-accent">Novaes</span></span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Menu principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#precos">Valores</a>
+        <a href="#contato">Contato</a>
+        <a class="btn small primary nav-cta" href="#agendar">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-ambient hero-ambient-a" aria-hidden="true"></div>
+      <div class="hero-ambient hero-ambient-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow fx-hero" style="--d:.04s">Studio de beleza · Trindade</p>
+          <h1 class="hero-title fx-hero" style="--d:.10s">
+            Realce sua beleza natural
+            <span class="hero-title-accent">com delicadeza e confiana.</span>
+          </h1>
+          <p class="hero-sub fx-hero" style="--d:.20s">Cílios, sobrancelhas e spa dos lábios com técnica, carinho e atenção aos detalhes — para você se sentir linda no seu dia a dia.</p>
+          <div class="hero-actions fx-hero" style="--d:.32s">
+            <a class="btn primary" href="#agendar" data-wa-primary>
+              <span>Agendar no WhatsApp</span>
+              <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn ghost" href="#servicos">Ver serviços</a>
+          </div>
+          <div class="hero-trust fx-hero" style="--d:.44s">
+            <span class="hero-trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M12 3 14 8l5 .4-3.8 3.3 1.2 4.8L12 14l-4.4 2.6 1.2-4.9L5 8.4 10 8l2-5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              Atendimento personalizado
+            </span>
+            <span class="hero-trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M12 21s-6.5-4.2-6.5-9.5a6.5 6.5 0 1 1 13 0C18.5 16.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="11.5" r="2.5" stroke="currentColor" stroke-width="1.2"/></svg>
+              Trindade
+            </span>
+            <span class="hero-trust-pill">
+              <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M20 7 10.5 16.5 4 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Hora marcada
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-media fx-hero" style="--d:.16s">
+          <figure class="hero-portrait">
+            <div class="hero-portrait-media">
+              <img src="img/hero-cilios.jpg" alt="Resultado de extensão de cílios com olhar marcante no Studio Sarah Novaes Beauty" loading="eager" fetchpriority="high" decoding="async">
+            </div>
+            <figcaption class="hero-portrait-caption">
+              <span class="hero-portrait-tag">Studio Sarah Novaes Beauty</span>
+              <span class="hero-portrait-note">Cílios " Sobrancelhas " Spa dos lábios</span>
+            </figcaption>
+            <div class="hero-float-card" aria-hidden="true">
+              <span class="hero-float-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M20 7 10.5 16.5 4 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span>
+                <span class="float-title">Resultado natural</span>
+                <span class="float-sub">pensado para o seu olhar</span>
+              </span>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#servicos" aria-label="Rolar para serviços">
+        <span class="hero-scroll-line" aria-hidden="true"></span>
+        <span>Role para ver</span>
+      </a>
+
+      <div class="hero-bridge">
+        <div class="container hero-bridge-inner">
+          <a class="hero-bridge-link" href="cilios.html"><span class="hero-bridge-dot" aria-hidden="true"></span>Cílios</a>
+          <a class="hero-bridge-link" href="sobrancelhas.html"><span class="hero-bridge-dot" aria-hidden="true"></span>Sobrancelhas</a>
+          <a class="hero-bridge-link" href="#contato"><span class="hero-bridge-dot" aria-hidden="true"></span>Agende seu horário</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>Cílios</span><span class="ribbon-star">&</span>
+        <span>Sobrancelhas</span><span class="ribbon-star">&</span>
+        <span>Spa dos lábios</span><span class="ribbon-star">&</span>
+        <span>Beleza natural</span><span class="ribbon-star">&</span>
+        <span>Studio Sarah Novaes Beauty</span><span class="ribbon-star">&</span>
+        <span>Cílios</span><span class="ribbon-star">&</span>
+        <span>Sobrancelhas</span><span class="ribbon-star">&</span>
+        <span>Spa dos lábios</span><span class="ribbon-star">&</span>
+        <span>Beleza natural</span><span class="ribbon-star">&</span>
+        <span>Studio Sarah Novaes Beauty</span><span class="ribbon-star">&</span>
+      </div>
+    </div>
+
+    <!-- SERVIOS -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-head section-head-row fx-reveal">
+          <div>
+            <p class="eyebrow">Nossos serviços</p>
+            <h2 class="section-title">Cada detalhe pensado<br><span class="title-accent">para realçar você.</span></h2>
+          </div>
+          <p class="section-lead">Técnicas delicadas, resultado natural e um atendimento feito com carinho do início ao fim.</p>
+        </div>
+
+        <div class="services-grid services-grid--two fx-stagger">
+          <article class="svc-card fx-item">
+            <a class="svc-card-media" href="cilios.html" aria-label="Ver serviços de cílios">
+              <img src="img/servico-cilios.jpg" alt="Close de extensão de cílios com acabamento natural" loading="lazy" decoding="async">
+              <span class="svc-card-badge">Cílios</span>
+            </a>
+            <div class="svc-card-body">
+              <p class="svc-card-tag">Olhar marcante</p>
+              <h3 class="svc-card-title serif">Extensão de cílios</h3>
+              <p class="svc-card-desc">Do natural ao volumoso, com técnicas que valorizam o seu olhar e respeitam seus fios.</p>
+              <div class="svc-card-meta">
+                <span>Vol. brasileiro <strong>R$ 110</strong></span>
+                <span>Vol. egípcio <strong>R$ 120</strong></span>
+                <span>Efeito fox <strong>R$ 130</strong></span>
+                <span>Lash lifting <strong>R$ 100</strong></span>
+              </div>
+              <a class="svc-card-link" href="cilios.html"><span>Ver detalhes</span><svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+
+          <article class="svc-card fx-item">
+            <a class="svc-card-media" href="sobrancelhas.html" aria-label="Ver serviços de sobrancelhas">
+              <img src="img/servico-sobrancelhas.jpg" alt="Design de sobrancelhas com resultado natural e harmonioso" loading="lazy" decoding="async">
+              <span class="svc-card-badge">Sobrancelhas</span>
+            </a>
+            <div class="svc-card-body">
+              <p class="svc-card-tag">Harmonia do rosto</p>
+              <h3 class="svc-card-title serif">Sobrancelhas &amp; spa dos lábios</h3>
+              <p class="svc-card-desc">Design, henna, brow lamination e spa dos lábios para realçar sua beleza com leveza e naturalidade.</p>
+              <div class="svc-card-meta">
+                <span>Design s/ henna <strong>R$ 40</strong></span>
+                <span>Design c/ henna <strong>R$ 50</strong></span>
+                <span>Brow Lamination <strong>R$ 100</strong></span>
+                <span>Spa dos lábios + buço <strong>R$ 50</strong></span>
+              </div>
+              <a class="svc-card-link" href="sobrancelhas.html"><span>Ver detalhes</span><svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section section-soft" id="sobre">
+      <div class="container sobre-grid">
+        <div class="sobre-media fx-reveal">
+          <figure class="sobre-photo">
+            <span class="sobre-photo-frame" aria-hidden="true"></span>
+            <div class="sobre-photo-media">
+              <img src="img/sobre-sarah.jpg" alt="Resultado real de cílios e sobrancelhas no Studio Sarah Novaes Beauty" loading="lazy" decoding="async">
+            </div>
+            <div class="about-photo-badge">
+              <span class="about-photo-badge-num">a</span>
+              <span class="about-photo-badge-text">Cuidado em<br>cada detalhe</span>
+            </div>
+          </figure>
+        </div>
+        <div class="sobre-copy fx-reveal">
+          <p class="eyebrow">Sobre o studio</p>
+          <h2 class="section-title">Cuidado, técnica e<br><span class="title-accent">amor pelo que fao.</span></h2>
+          <p class="sobre-text">O <strong>Studio Sarah Novaes Beauty</strong> nasceu do carinho por realçar a beleza natural de cada mulher. Aqui, cada atendimento  feito com calma, atenção aos detalhes e técnicas pensadas para valorizar o que você já tem de mais bonito.</p>
+          <p class="sobre-text">Mais do que um procedimento, você encontra um momento de cuidado — em um ambiente acolhedor, com resultado delicado e do jeitinho que combina com você.</p>
+          <div class="sobre-points">
+            <span class="sobre-point"><span class="sobre-point-dot" aria-hidden="true"></span>Atendimento com hora marcada</span>
+            <span class="sobre-point"><span class="sobre-point-dot" aria-hidden="true"></span>Resultado natural e personalizado</span>
+            <span class="sobre-point"><span class="sobre-point-dot" aria-hidden="true"></span>Trindade - GO</span>
+          </div>
+          <div class="sobre-signature">
+            <span class="sobre-signature-line" aria-hidden="true"></span>
+            <span class="sobre-signature-name serif">Sarah Novaes</span>
+          </div>
+          <a class="btn ghost" href="#contato">Falar com o studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="section" id="precos">
+      <div class="container">
+        <div class="section-head section-head-center fx-reveal">
+          <p class="eyebrow center">Valores</p>
+          <h2 class="section-title center">Investimento no seu<br><span class="title-accent">momento de beleza.</span></h2>
+          <p class="section-lead center">Valores transparentes e atendimento personalizado. Escolha seu serviço e agende pelo WhatsApp.</p>
+        </div>
+
+        <div class="price-layout fx-stagger">
+          <div class="price-card price-card--featured fx-item">
+            <div class="price-card-head">
+              <span class="price-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.4"/></svg></span>
+              <div>
+                <p class="price-card-tag">Mais procurados</p>
+                <h3 class="price-card-title serif">Extensão de cílios</h3>
+              </div>
+            </div>
+            <ul class="price-list">
+              <li class="price-row"><span>Volume brasileiro</span><strong>R$ 110</strong></li>
+              <li class="price-row"><span>Mega brasileiro</span><strong>R$ 130</strong></li>
+              <li class="price-row"><span>Volume egípcio</span><strong>R$ 120</strong></li>
+              <li class="price-row"><span>Efeito fox</span><strong>R$ 130</strong></li>
+              <li class="price-row"><span>Volume glamour</span><strong>R$ 130</strong></li>
+              <li class="price-row"><span>Volume luxo</span><strong>R$ 140</strong></li>
+              <li class="price-row"><span>Efeito sereia</span><strong>R$ 120</strong></li>
+              <li class="price-row"><span>Lash lifting</span><strong>R$ 100</strong></li>
+            </ul>
+            <a class="btn primary btn-full" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20c%C3%ADlios%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar cílios</a>
+          </div>
+
+          <div class="price-card fx-item">
+            <div class="price-card-head">
+              <span class="price-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M3 14c2-1 4-4 6-7 1-1.5 2-2 3-2s2 .5 3 2c2 3 4 6 6 7-2 2-5 4-9 4s-7-2-9-4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 13c1.5.8 3.2 1.2 5 1.2s3.5-.4 5-1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              <div>
+                <p class="price-card-tag">Sobrancelhas &amp; lábios</p>
+                <h3 class="price-card-title serif">Design &amp; cuidados</h3>
+              </div>
+            </div>
+            <ul class="price-list">
+              <li class="price-row"><span>Design de sobrancelha c/ henna</span><strong>R$ 50</strong></li>
+              <li class="price-row"><span>Design s/ henna</span><strong>R$ 40</strong></li>
+              <li class="price-row"><span>Brow Lamination</span><strong>R$ 100</strong></li>
+              <li class="price-row"><span>Spa dos lábios + buço</span><strong>R$ 50</strong></li>
+            </ul>
+            <p class="price-note">Dvidas sobre qual serviço escolher? Me chama no WhatsApp que eu te ajudo a encontrar o ideal pra você.</p>
+            <a class="btn ghost btn-full" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20sobrancelhas%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar sobrancelhas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section section-soft" id="depoimentos">
+      <div class="container">
+        <div class="section-head section-head-center fx-reveal">
+          <p class="eyebrow center">Depoimentos</p>
+          <h2 class="section-title center">Quem vem, <span class="title-accent">volta.</span></h2>
+          <p class="section-lead center">Carinho, confiana e resultado —  isso que minhas clientes encontram por aqui.</p>
+        </div>
+
+        <div class="testi-grid fx-stagger">
+          <article class="testi-card fx-item">
+            <div class="testi-stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testi-quote">“Ficou perfeito! Super natural e exatamente do jeitinho que eu queria. Atendimento maravilhoso.”</p>
+            <p class="testi-author">— Cliente do studio</p>
+          </article>
+          <article class="testi-card fx-item">
+            <div class="testi-stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testi-quote">“Ambiente aconchegante e muito capricho em cada detalhe. Me senti super bem cuidada.”</p>
+            <p class="testi-author">— Cliente do studio</p>
+          </article>
+          <article class="testi-card fx-item">
+            <div class="testi-stars" aria-label="5 estrelas">★★★★★</div>
+            <p class="testi-quote">“Amei o resultado! Minhas sobrancelhas ficaram lindas e naturais. Já marquei o retorno.”</p>
+            <p class="testi-author">— Cliente do studio</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO / AGENDAMENTO -->
+    <section class="section" id="contato">
+      <div class="container contact-layout">
+        <div class="contact-copy fx-reveal">
+          <p class="eyebrow">Agendamento</p>
+          <h2 class="section-title">Vamos realçar a sua<br><span class="title-accent">beleza natural?</span></h2>
+          <p class="section-lead">Escolha o serviço, toque no botão e eu te respondo no WhatsApp com os horários disponveis. Simples assim.</p>
+
+          <div class="contact-list fx-stagger">
+            <a class="contact-item contact-item--wa fx-item" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">
+              <span class="contact-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M7 8.5c.5 2 2.5 4.5 4.6 5.8.6.4 1.2.4 1.7-.1l1-1c.3-.3.8-.4 1.2-.2l2.2 1c.5.2.8.8.6 1.3-.6 1.6-2 2.7-3.8 2.7-4.9 0-9.5-4.6-9.5-9.5 0-1.8 1.1-3.2 2.7-3.8.5-.2 1.1.1 1.3.6l1 2.2c.2.4.1.9-.2 1.2l-1 1c-.5.5-.5 1.1-.1 1.7Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="contact-item-body">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">(62) 99244-8234</span>
+                <span class="contact-note">Resposta rápida " toque para abrir</span>
+              </span>
+              <span class="contact-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+            <a class="contact-item fx-item" href="https://www.instagram.com/sarahnovaesbeauty/" target="_blank" rel="noopener">
+              <span class="contact-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.35" cy="6.65" r="1" fill="currentColor"/></svg></span>
+              <span class="contact-item-body">
+                <span class="contact-label">Instagram</span>
+                <span class="contact-value">@sarahnovaesbeauty</span>
+                <span class="contact-note">Acompanhe os trabalhos e novidades</span>
+              </span>
+              <span class="contact-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+            <a class="contact-item fx-item" href="https://www.google.com/maps/search/?api=1&query=Burger+Novaxs+Trindade+GO" target="_blank" rel="noopener">
+              <span class="contact-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 21s-6.5-4.2-6.5-9.5a6.5 6.5 0 1 1 13 0C18.5 16.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="11.5" r="2.5" stroke="currentColor" stroke-width="1.4"/></svg></span>
+              <span class="contact-item-body">
+                <span class="contact-label">Localização</span>
+                <span class="contact-value">Trindade - GO</span>
+                <span class="contact-note">Referência: Burger Novaxs, Trindade - GO — toque para abrir no mapa</span>
+              </span>
+              <span class="contact-item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+
+            <div class="contact-item contact-item--info fx-item">
+              <span class="contact-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="22" height="22"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+              <span class="contact-item-body">
+                <span class="contact-label">Horário</span>
+                <span class="contact-value">Atendimento com hora marcada</span>
+                <span class="contact-note">Consulte disponibilidade pelo WhatsApp</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-panel fx-reveal" id="agendar">
+          <div class="contact-panel-inner" id="contato-rapido">
+            <p class="contact-panel-eyebrow">Atendimento rápido</p>
+            <h3 class="serif contact-panel-title">Agende em poucos toques</h3>
+            <p class="contact-panel-text">Escolha o serviço e toque no botão. A mensagem vai prontinha para o WhatsApp.</p>
+
+            <!-- detalhe visual temtico: trao de cílios que "floresce" como sinal de progresso -->
+            <div class="booking-progress" aria-label="Progresso do agendamento">
+              <div class="booking-lash-mark" id="bookingLashMark" aria-hidden="true">
+                <svg viewBox="0 0 120 44" width="120" height="44" fill="none">
+                  <path class="lash-arc" d="M10 30 C28 14, 52 8, 70 12 C86 16, 98 24, 110 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <path class="lash-tick" d="M30 22 L24 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="lash-tick" d="M46 14 L43 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="lash-tick" d="M62 12 L62 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="lash-tick" d="M78 15 L82 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="lash-tick" d="M94 22 L101 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <path class="lash-spark" d="M104 10 C106 10 107 8 107 6 C107 8 108 10 110 10 C108 10 107 12 107 14 C107 12 106 10 104 10Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="booking-steps" aria-hidden="false">
+                <div class="booking-step is-active" id="stepChoose">
+                  <span class="booking-step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 4.5c-1.8 0-3.2 1.4-3.2 3.2 0 1 .5 2 1.4 2.7l1.8 6.1 1.8-6.1c.9-.7 1.4-1.7 1.4-2.7 0-1.8-1.4-3.2-3.2-3.2Z" stroke="currentColor" stroke-width="1.2"/><path d="M10 7.8c0-1 .8-1.8 2-1.8" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="booking-step-text"><strong>1.</strong> Escolha o serviço</span>
+                </div>
+                <span class="booking-step-line" aria-hidden="true"><span class="booking-step-line-fill" id="stepLineFill"></span></span>
+                <div class="booking-step" id="stepSend">
+                  <span class="booking-step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="booking-step-text"><strong>2.</strong> Envie no WhatsApp</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-panel-card">
+              <label class="field-label" for="svcSelect">Serviço desejado</label>
+              <div class="select-wrap">
+                <select id="svcSelect" class="select">
+                  <option value="Olá! Gostaria de agendar um horário no Studio Sarah Novaes Beauty.">Escolha um serviço (opcional)</option>
+                  <optgroup label="Cílios">
+                    <option value="Volume brasileiro - R">Volume brasileiro — R$ 110</option>
+                    <option value="Mega brasileiro - R">Mega brasileiro — R$ 130</option>
+                    <option value="Volume egípcio - R">Volume egípcio — R$ 120</option>
+                    <option value="Efeito fox - R">Efeito fox — R$ 130</option>
+                    <option value="Volume glamour - R">Volume glamour — R$ 130</option>
+                    <option value="Volume luxo - R">Volume luxo — R$ 140</option>
+                    <option value="Efeito sereia - R">Efeito sereia — R$ 120</option>
+                    <option value="Lash lifting - R">Lash lifting — R$ 100</option>
+                  </optgroup>
+                  <optgroup label="Sobrancelhas &amp; lábios">
+                    <option value="Design de sobrancelha com henna - R">Design de sobrancelha c/ henna — R$ 50</option>
+                    <option value="Design s/henna - R">Design s/ henna — R$ 40</option>
+                    <option value="Brow Lamination - R">Brow Lamination — R$ 100</option>
+                    <option value="Spa dos lábios + buço - R">Spa dos lábios + buço — R$ 50</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="booking-datetime">
+                <div class="booking-field">
+                  <label class="field-label" for="dateSelect">Data preferida</label>
+                  <div class="input-icon-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v3M16 3.5v3M3.5 9.5h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                    <input id="dateSelect" class="select booking-input" type="date" />
+                  </div>
+                </div>
+                <div class="booking-field">
+                  <label class="field-label" for="timeSelect">Horário preferido</label>
+                  <div class="input-icon-wrap">
+                    <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                    <select id="timeSelect" class="select booking-input">
+                      <option value="">Escolha um horário (opcional)</option>
+                      <option value="09:00">09:00</option>
+                      <option value="09:30">09:30</option>
+                      <option value="10:00">10:00</option>
+                      <option value="10:30">10:30</option>
+                      <option value="11:00">11:00</option>
+                      <option value="11:30">11:30</option>
+                      <option value="12:00">12:00</option>
+                      <option value="12:30">12:30</option>
+                      <option value="13:00">13:00</option>
+                      <option value="13:30">13:30</option>
+                      <option value="14:00">14:00</option>
+                      <option value="14:30">14:30</option>
+                      <option value="15:00">15:00</option>
+                      <option value="15:30">15:30</option>
+                      <option value="16:00">16:00</option>
+                      <option value="16:30">16:30</option>
+                      <option value="17:00">17:00</option>
+                      <option value="17:30">17:30</option>
+                      <option value="18:00">18:00</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <p class="booking-hint">A confirmação do horário é feita pelo WhatsApp.</p>
+
+              <p class="booking-ready" id="bookingReady" aria-live="polite">
+                <span class="booking-ready-dot" aria-hidden="true"></span>
+                <span id="bookingReadyText">Mensagem pronta para enviar. Você também pode escolher um serviço.</span>
+              </p>
+
+              <a id="waAgendarBtn" class="btn primary btn-full" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">
+                <span>Agendar no WhatsApp</span>
+                <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="panel-note">Você será redirecionada para o WhatsApp com a mensagem pronta.</p>
+            </div>
+
+<div class="wa-fallback">
+              <p class="wa-fallback-title">Não abriu o WhatsApp?</p>
+              <p class="wa-fallback-text">Copie a mensagem pronta ou o número e me chame por onde preferir.</p>
+              <div class="wa-fallback-actions">
+                <button type="button" class="copy-btn" id="copyMsgBtn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h8A1.5 1.5 0 0 1 19 5.5v8a1.5 1.5 0 0 1-1.5 1.5H16" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="7" width="11" height="13" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span id="copyMsgText">Copiar mensagem</span>
+                </button>
+                <button type="button" class="copy-btn" id="copyPhoneBtn" data-phone="5562992448234">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <span id="copyPhoneText">Copiar número</span>
+                </button>
+                <a class="fallback-link" href="https://www.instagram.com/sarahnovaesbeauty/" target="_blank" rel="noopener">Chamar no Instagram</a>
+              </div>
+              <p class="wa-fallback-number">Número: <strong>(62) 99244-8234</strong></p>
+              <p class="form-status" id="bookingFeedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container map-wrap fx-reveal">
+        <div class="map-card">
+          <iframe src="https://maps.google.com/maps?q=Burger+Novaxs+Trindade+GO&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Localização Studio Sarah Novaes Beauty — referncia: Trindade - GO"></iframe>
+        </div>
+        <div class="map-actions">
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Burger+Novaxs+Trindade+GO" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <span class="map-hint">Trindade - GO</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo serif">Studio Sarah Novaes <span>Beauty</span></p>
+        <p class="footer-tag">Realçando sua beleza natural com delicadeza.</p>
+        <div class="footer-socials">
+          <a class="social" href="https://www.instagram.com/sarahnovaesbeauty/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.35" cy="6.65" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="social" href="https://wa.me/5562992448234" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3C9.373 3 4 8.149 4 14.5c0 2.16.64 4.24 1.86 6.03L4.6 27.5l7.18-1.88A12.4 12.4 0 0 0 16 26c6.627 0 12-5.149 12-11.5S22.627 3 16 3zm0 2.1c5.468 0 9.9 4.208 9.9 9.4 0 5.192-4.432 9.4-9.9 9.4-1.47 0-2.91-.304-4.26-.9l-.46-.204-4.26 1.116.98-4.04-.27-.43A9.13 9.13 0 0 1 6.1 14.5c0-5.192 4.432-9.4 9.9-9.4zm-4.13 4.59c-.22 0-.58.083-.88.416-.3.333-1.15 1.125-1.15 2.744 0 1.619 1.18 3.183 1.344 3.404.164.22 2.28 3.65 5.63 4.98.785.328 1.398.524 1.876.67.788.243 1.506.209 2.073.127.633-.092 1.95-.798 2.225-1.569.275-.771.275-1.432.193-1.569-.082-.137-.302-.22-.633-.385-.33-.165-1.954-.964-2.257-1.074-.303-.11-.523-.165-.743.165-.22.33-.853 1.074-1.046 1.294-.192.22-.385.247-.715.082-.33-.165-1.394-.514-2.655-1.639-.982-.876-1.645-1.958-1.838-2.288-.192-.33-.02-.509.145-.673.148-.148.33-.385.495-.578.165-.192.22-.33.33-.55.11-.22.055-.413-.028-.578-.082-.165-.743-1.79-1.018-2.451-.268-.644-.54-.557-.743-.567z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-col-title">Navegação</p>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#precos">Valores</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Contato</p>
+          <a href="https://wa.me/5562992448234" target="_blank" rel="noopener">WhatsApp: (62) 99244-8234</a>
+          <a href="https://www.instagram.com/sarahnovaesbeauty/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Burger+Novaxs+Trindade+GO" target="_blank" rel="noopener">Como chegar</a>
+          <a href="painel.html" class="footer-admin-link">Área da profissional</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p> <span id="year">2026</span> Studio Sarah Novaes Beauty. Todos os direitos reservados.</p>
+      <p class="footer-note">Trindade - GO</p>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" id="mobileSticky" aria-label="Ações rápidas">
+    <div class="mobile-sticky-inner">
+      <a class="mobile-sticky-btn primary" href="#agendar" aria-label="Agendar horário">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><path d="M7 8.5c.5 2 2.5 4.5 4.6 5.8l1.8-1.2c.3-.2.7-.2 1 .1l2.2 2.1c.3.3.3.8 0 1.1-1 1.1-2.5 1.5-4 1.1-3.8-1-7.3-4.5-8.3-8.3-.4-1.5 0-3 1.1-4 .3-.3.8-.3 1.1 0l2.1 2.2c.3.3.3.7.1 1l-1.2 1.8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Agendar no WhatsApp</span>
+      </a>
+      <a class="mobile-sticky-btn" href="https://www.instagram.com/sarahnovaesbeauty/" target="_blank" rel="noopener" aria-label="Abrir Instagram">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.35" cy="6.65" r="1" fill="currentColor"/></svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </div>
+
+  <a class="wa-float" href="#agendar" aria-label="Ir para agendamento">
+    <span class="wa-float-pulse" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.02 3C9.384 3 4 8.383 4 15.02c0 2.118.553 4.187 1.602 6.015L3.9 28.1l7.245-1.9a11.97 11.97 0 0 0 5.873 1.5h.005C23.654 27.7 29 22.317 29 15.68c0-3.21-1.248-6.228-3.517-8.496A11.93 11.93 0 0 0 16.02 3zm0 2.02c2.652 0 5.145 1.033 7.02 2.908A9.86 9.86 0 0 1 26.98 15.68c0 5.486-4.466 9.999-9.958 9.999a9.94 9.94 0 0 1-4.875-1.246l-.35-.206-4.299 1.128.1.147 1.148-4.188-.228-.362A9.92 9.92 0 0 1 6.02 15.02C6.02 9.503 10.503 5.02 16.02 5.02zm-3.922 4.415c-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.075 3.325 5.125 4.525.716.3 1.275.478 1.71.612.719.222 1.372.19 1.889.115.576-.084 1.775-.725 2.025-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35-.3-.15-1.775-.875-2.05-.975-.275-.1-.475-.15-.675.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.266-.467-2.412-1.489-.892-.796-1.495-1.78-1.67-2.08-.175-.3-.019-.462.131-.612.135-.134.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.675-1.625-.925-2.225-.243-.583-.49-.504-.675-.513z"/></svg>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="js/agenda-config.js?v=20260410v"></script>
+  <script>
+    // Agendamento: monta mensagem (serviço + data/hora), sinaliza progresso e fallback.
+    (function(){
+      var sel = document.getElementById('svcSelect');
+      var dateEl = document.getElementById('dateSelect');
+      var timeEl = document.getElementById('timeSelect');
+      var btn = document.getElementById('waAgendarBtn');
+      var ready = document.getElementById('bookingReadyText');
+      var lineFill = document.getElementById('stepLineFill');
+      var stepSend = document.getElementById('stepSend');
+      var lashMark = document.getElementById('bookingLashMark');
+      var fb = document.getElementById('bookingFeedback');
+      var copyMsgBtn = document.getElementById('copyMsgBtn');
+      var copyPhoneBtn = document.getElementById('copyPhoneBtn');
+      var copyMsgText = document.getElementById('copyMsgText');
+      var copyPhoneText = document.getElementById('copyPhoneText');
+      var fallbackTitle = document.querySelector('.wa-fallback-title');
+      if(!sel || !btn) return;
+      var base = 'https://wa.me/5562992448234?text=';
+      var phone = '(62) 99244-8234';
+      var currentMsg = sel.value || 'Olá! Gostaria de agendar um horário no Studio Sarah Novaes Beauty.';
+
+      var cfg = (window.SNAgenda ? window.SNAgenda.load() : null);
+
+      if(dateEl){
+        var d = new Date();
+        var pad = function(n){ return String(n).padStart(2,'0'); };
+        dateEl.min = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+      }
+
+      function formatDateBR(iso){
+        if(!iso) return '';
+        var p = iso.split('-');
+        if(p.length !== 3) return iso;
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function getCfg(){ return window.SNAgenda ? window.SNAgenda.load() : cfg; }
+
+      function refreshTimeSlots(){
+        if(!timeEl) return;
+        var current = timeEl.value;
+        var dateV = dateEl ? dateEl.value : '';
+        var slots = [];
+        var cfgNow = getCfg();
+        if(cfgNow && dateV && window.SNAgenda){
+          if(!window.SNAgenda.isDateOpen(cfgNow, dateV)) slots = [];
+          else slots = window.SNAgenda.slotsForDate(cfgNow, dateV);
+        } else if(cfgNow && !dateV && window.SNAgenda){
+          // sem data: mostra slots padrão do dia padrão (seg-sex)
+          slots = window.SNAgenda.slotsForDate(cfgNow, window.SNAgenda.todayISO());
+          // se hoje fechado, mostra grade padrão genérica
+          if(!slots.length){ slots = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00']; }
+        } else {
+          slots = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00'];
+        }
+        timeEl.innerHTML = '';
+        var opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = slots.length ? 'Escolha um horário (opcional)' : 'Sem horários disponíveis nesta data';
+        timeEl.appendChild(opt0);
+        slots.forEach(function(t){
+          var o = document.createElement('option');
+          o.value = t; o.textContent = t;
+          timeEl.appendChild(o);
+        });
+        if(current && slots.indexOf(current) !== -1) timeEl.value = current;
+        else timeEl.value = '';
+      }
+
+      function validateDate(){
+        if(!dateEl) return true;
+        var v = dateEl.value;
+        if(!v) { dateEl.setCustomValidity(''); return true; }
+        var cfgNow = getCfg();
+        if(window.SNAgenda && cfgNow && !window.SNAgenda.isDateOpen(cfgNow, v)){
+          var dc = window.SNAgenda.dayConfig(cfgNow, v);
+          var msg = window.SNAgenda.isDateBlocked(cfgNow, v)
+            ? 'Esta data não está disponível. Escolha outra data.'
+            : (dc && !dc.open ? 'Não atendemos neste dia da semana. Escolha outra data.' : 'Data indisponível.');
+          dateEl.setCustomValidity(msg);
+          setFeedback(msg, false);
+          return false;
+        }
+        dateEl.setCustomValidity('');
+        return true;
+      }
+      function setFeedback(text, ok){
+        if(!fb) return;
+        fb.textContent = text;
+        fb.classList.toggle('is-success', !!ok);
+        fb.classList.toggle('is-error', ok === false);
+      }
+      function markReady(hasService, hasDateTime){
+        var msg = 'Mensagem pronta para enviar. Você também pode escolher um serviço, data e horário.';
+        if(hasService && hasDateTime) msg = 'Tudo pronto: serviço, data e horário selecionados. É só tocar em agendar.';
+        else if(hasService) msg = 'Mensagem pronta: serviço selecionado. Se quiser, escolha data e horário.';
+        else if(hasDateTime) msg = 'Data/horário selecionados. Se quiser, escolha também o serviço.';
+        if(ready) ready.textContent = msg;
+        var pct = 50;
+        if(hasService && hasDateTime) pct = 100;
+        else if(hasService || hasDateTime) pct = 75;
+        if(lineFill) lineFill.style.width = pct + '%';
+        if(stepSend) stepSend.classList.toggle('is-active', !!(hasService || hasDateTime));
+        if(lashMark) lashMark.classList.toggle('is-ready', !!(hasService || hasDateTime));
+      }
+      function build(){
+        var v = sel.value || 'Olá! Gostaria de agendar um horário no Studio Sarah Novaes Beauty.';
+        var isCustom = v.indexOf('Olá') === 0;
+        var dateV = dateEl ? dateEl.value : '';
+        var timeV = timeEl ? timeEl.value : '';
+        var parts = [];
+        if(isCustom){
+          parts.push('Olá! Gostaria de agendar um horário no Studio Sarah Novaes Beauty.');
+        } else {
+          parts.push('Olá! Gostaria de agendar: ' + v + ' no Studio Sarah Novaes Beauty.');
+        }
+        if(dateV && timeV) parts.push('Preferência de data/horário: ' + formatDateBR(dateV) + ' às ' + timeV + '.');
+        else if(dateV) parts.push('Preferência de data: ' + formatDateBR(dateV) + '.');
+        else if(timeV) parts.push('Preferência de horário: ' + timeV + '.');
+        currentMsg = parts.join(' ');
+        btn.href = base + encodeURIComponent(currentMsg);
+        btn.setAttribute('data-wa-ready','1');
+        markReady(!isCustom, !!(dateV || timeV));
+      }
+      function flash(el, on, off){
+        if(!el) return;
+        el.textContent = on;
+        setTimeout(function(){ el.textContent = off; }, 1600);
+      }
+      async function copyText(text){
+        try{
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        }catch(e){}
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+          document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        }catch(e){ return false; }
+      }
+      sel.addEventListener('change', build);
+      if(dateEl) dateEl.addEventListener('change', function(){ refreshTimeSlots(); validateDate(); build(); });
+      if(timeEl) timeEl.addEventListener('change', build);
+      btn.addEventListener('click', function(e){
+        build();
+        if(dateEl && dateEl.value && !validateDate()){
+          e.preventDefault();
+          dateEl.reportValidity();
+          return;
+        }
+        if(fallbackTitle){ fallbackTitle.textContent = 'Se o WhatsApp não abriu, use as opções abaixo'; }
+        setFeedback('Se o WhatsApp não abrir, use os botões abaixo para copiar a mensagem ou o número.', true);
+        setTimeout(function(){ btn.classList.remove('is-pressing'); btn.blur(); }, 180);
+      });
+      if(copyMsgBtn){ copyMsgBtn.addEventListener('click', async function(){
+        build();
+        var ok = await copyText(currentMsg);
+        if(copyMsgText) copyMsgText.textContent = ok ? 'Mensagem copiada!' : 'Não foi possível copiar';
+        setFeedback(ok ? 'Mensagem copiada. Se preferir, cole no WhatsApp ou envie pelo Instagram.' : 'Não deu para copiar automaticamente. Use o número abaixo.', ok);
+        flash(copyMsgText, ok ? 'Copiado!' : 'Não deu', 'Copiar mensagem');
+      }); }
+      if(copyPhoneBtn){ copyPhoneBtn.addEventListener('click', async function(){
+        var ok = await copyText(phone);
+        if(copyPhoneText) copyPhoneText.textContent = ok ? 'Número copiado!' : 'Não foi possível copiar';
+        setFeedback(ok ? 'Número copiado: (62) 99244-8234' : 'Não deu para copiar. O número é (62) 99244-8234.', ok);
+        flash(copyPhoneText, ok ? 'Copiado!' : 'Não deu', 'Copiar número');
+      }); }
+      refreshTimeSlots();
+      build();
+    })();
+  </script>
+  <script src="js/script.js?v=20260410v"></script>
+  <script src="js/efeitos.js?v=20260410v"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+</body>
+</html>

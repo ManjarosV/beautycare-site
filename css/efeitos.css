@@ -1,0 +1,145 @@
+/* =====================================================================
+   BeautyCare — EFEITOS & ANIMAÇÕES (ROBUSTO / SEM BURACOS)
+   Regra de ouro: NUNCA esconder conteúdo por padrão.
+   Animações são progressivas: só aplicam translate/scale quando JS marca .fx-ready.
+   Opacidade permanece visível para evitar "espaços vazios".
+   ===================================================================== */
+
+.fx-reveal,
+.fx-item,
+.fx-image-reveal,
+.fx-left,
+.fx-right,
+.fx-up,
+.fx-hero {
+  opacity: 1;
+  transform: none;
+}
+
+/* Estado preparado (só quando JS confirmou que vai animar) */
+html.fx-ready .fx-reveal:not(.is-in),
+html.fx-ready .fx-up:not(.is-in) {
+  transform: translateY(18px);
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+  will-change: transform;
+}
+html.fx-ready .fx-left:not(.is-in) {
+  transform: translateX(-18px);
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+  will-change: transform;
+}
+html.fx-ready .fx-right:not(.is-in) {
+  transform: translateX(18px);
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+  will-change: transform;
+}
+html.fx-ready .fx-item:not(.is-in) {
+  transform: translateY(16px);
+  transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+  will-change: transform;
+}
+html.fx-ready .fx-hero:not(.is-in) {
+  transform: translateY(10px);
+  transition: transform .6s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+}
+html.fx-ready .fx-image-reveal:not(.is-in) {
+  transform: translateY(10px) scale(.985);
+  transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+  transition-delay: var(--delay, 0s);
+  will-change: transform;
+}
+
+/* Fundo do hero: nunca some completamente */
+html.fx-ready .fx-hero-bg {
+  opacity: 1;
+  transform: scale(1.03);
+  transition: transform 1.1s cubic-bezier(.22,1,.36,1), opacity .8s ease;
+  transition-delay: var(--delay, 0s);
+}
+
+/* Estado visível */
+html.fx-ready .fx-reveal.is-in,
+html.fx-ready .fx-item.is-in,
+html.fx-ready .fx-image-reveal.is-in,
+html.fx-ready .fx-left.is-in,
+html.fx-ready .fx-right.is-in,
+html.fx-ready .fx-up.is-in,
+html.fx-ready .fx-hero.is-in {
+  opacity: 1;
+  transform: none;
+}
+html.fx-ready .fx-hero-bg.is-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger */
+html.fx-ready .fx-stagger > .fx-item:not(.is-in) {
+  transform: translateY(16px);
+}
+html.fx-ready .fx-stagger.is-in > .fx-item,
+html.fx-ready .fx-stagger > .fx-item.is-in {
+  transform: none;
+}
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(1) { transition-delay: .04s; }
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(2) { transition-delay: .10s; }
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(3) { transition-delay: .16s; }
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(4) { transition-delay: .22s; }
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(5) { transition-delay: .28s; }
+html.fx-ready .fx-stagger.is-in > .fx-item:nth-child(6) { transition-delay: .34s; }
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  html.fx-ready .fx-reveal,
+  html.fx-ready .fx-item,
+  html.fx-ready .fx-image-reveal,
+  html.fx-ready .fx-left,
+  html.fx-ready .fx-right,
+  html.fx-ready .fx-up,
+  html.fx-ready .fx-hero,
+  html.fx-ready .fx-hero-bg,
+  html.fx-ready .fx-stagger > .fx-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================
+   MICRO INTERAÇÕES
+   ========================= */
+.fx-magnetic {
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease, border-color .25s ease, color .25s ease;
+  will-change: transform;
+}
+.fx-magnetic.is-magnetic-hover { transition-duration: .08s; }
+
+.fx-floaty { will-change: transform; }
+
+.fx-tilt {
+  transform-style: preserve-3d;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  will-change: transform;
+}
+.fx-tilt .fx-tilt-media,
+.fx-tilt img { transition: transform .45s ease; transform-origin: center; }
+.fx-tilt.is-tilting { transition-duration: .08s; }
+
+/* Linha/ornamento */
+.fx-accent-line { display: block; height: 1px; width: 100%; }
+
+/* Botão WhatsApp pulso (sutil) */
+/* WhatsApp pulse handled by .wa-float-pulse in style.css */
+
+/* Fallback de segurança final: se algo escapar, mostra */
+html.fx-ready .fx-force-visible,
+html.fx-ready .fx-force-visible * {
+  opacity: 1 !important;
+  transform: none !important;
+}

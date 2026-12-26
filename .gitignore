@@ -1,0 +1,11 @@
+﻿node_modules/
+*.log
+.DS_Store
+Thumbs.db
+preview-full.png
+fix-*.cjs
+_check.js
+serve.py
+Gambiarra-Export-Skills-MCP.zip
+Gambiarra-Export/
+CONTEXTO E FOTOS/
