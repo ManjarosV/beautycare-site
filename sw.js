@@ -1,8 +1,10 @@
 /* Service worker simples — Studio Sarah Novaes Beauty (site + painel PWA) */
-const CACHE = 'sn-beauty-v1';
+const CACHE = 'sn-beauty-v2';
 const CORE = [
   './',
   './index.html',
+  './cilios.html',
+  './sobrancelhas.html',
   './painel.html',
   './css/style.css',
   './css/efeitos.css',

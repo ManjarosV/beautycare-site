@@ -28,266 +28,335 @@
   var sumDays = $('sumDays');
   var sumSlot = $('sumSlot');
   var sumBlocked = $('sumBlocked');
+  var sumPromos = $('sumPromos');
+  var promoList = $('promoList');
+  var promoLabelInput = $('promoLabelInput');
 
-  var DAY_NAMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
-  var DAY_SHORT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  // Ordem de exibição: Seg..Dom
-  var DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+  var DAY_NAMES = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+  var SLOT_CHOICES = [20, 30, 40, 45, 60, 90];
+  var state = null;
 
-  var state = A.load();
+  function isAuthed() { return sessionStorage.getItem(SESSION_KEY) === '1'; }
+  function setAuthed(v) { if (v) sessionStorage.setItem(SESSION_KEY, '1'); else sessionStorage.removeItem(SESSION_KEY); }
+  function showLogin(msg, type) {
+    loginScreen.hidden = false; panelScreen.hidden = true;
+    if (msg) { loginFeedback.textContent = msg; loginFeedback.className = 'feedback show ' + (type || 'err'); }
+    else { loginFeedback.textContent = ''; loginFeedback.className = 'feedback'; }
+    if (pinInput) { pinInput.value = ''; pinInput.focus(); }
+  }
+  function showPanel() { loginScreen.hidden = true; panelScreen.hidden = false; render(); }
 
-  function isAuthed() {
-    try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { return false; }
-  }
-  function setAuthed(v) {
-    try {
-      if (v) sessionStorage.setItem(SESSION_KEY, '1');
-      else sessionStorage.removeItem(SESSION_KEY);
-    } catch (e) {}
-  }
-
-  function showLogin() {
-    loginScreen.hidden = false;
-    panelScreen.hidden = true;
-    btnLogout.hidden = true;
-    pinInput.value = '';
-    loginFeedback.textContent = '';
-    loginFeedback.className = 'feedback';
-  }
-  function showPanel() {
-    loginScreen.hidden = true;
-    panelScreen.hidden = false;
-    btnLogout.hidden = false;
-    render();
-  }
-
-  function setFeedback(el, msg, ok) {
-    if (!el) return;
-    el.textContent = msg || '';
-    el.className = 'feedback' + (ok === true ? ' is-success' : ok === false ? ' is-error' : '');
-  }
-
-  function esc(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-  function fmtDateBR(iso) {
-    if (!iso) return '';
-    var p = iso.split('-');
-    if (p.length !== 3) return iso;
-    return p[2] + '/' + p[1] + '/' + p[0];
-  }
-  function dayLabel(iso) {
-    var d = new Date(iso + 'T00:00:00');
-    return DAY_SHORT[d.getDay()] || '';
+  function render() {
+    if (!state) state = A.load();
+    renderDays();
+    renderSlots();
+    renderBlocked();
+    renderPromos();
+    renderSummary();
   }
 
   function renderSummary() {
-    var openCount = 0;
-    DAY_ORDER.forEach(function (i) { if (state.days[i] && state.days[i].open) openCount++; });
-    sumDays.textContent = openCount + ' / 7';
-    sumSlot.textContent = (state.slotMinutes || 30) + ' min';
-    sumBlocked.textContent = String((state.blockedDates || []).length);
+    var active = 0;
+    for (var k in state.days) { if (state.days[k] && state.days[k].open) active++; }
+    if (sumDays) sumDays.textContent = active + ' / 7';
+    if (sumSlot) sumSlot.textContent = state.slotMinutes + ' min';
+    if (sumBlocked) sumBlocked.textContent = (state.blockedDates || []).length;
+    if (sumPromos) sumPromos.textContent = A.activePromos(state).length;
   }
 
   function renderDays() {
+    if (!daysList) return;
     daysList.innerHTML = '';
-    DAY_ORDER.forEach(function (i) {
-      var d = state.days[i] || { open: false, start: '09:00', end: '18:00' };
+    [1,2,3,4,5,6,0].forEach(function (dow) {
+      var dc = state.days[String(dow)] || { open: false, start: '09:00', end: '18:00' };
       var row = document.createElement('div');
-      row.className = 'day-row';
+      row.className = 'day-row' + (dc.open ? '' : ' is-off');
       row.innerHTML =
-        '<div class="day-main">' +
-          '<div>' +
-            '<p class="day-name">' + DAY_NAMES[i] + '</p>' +
-            '<p class="day-meta" id="meta-' + i + '">' + (d.open ? (d.start + ' às ' + d.end) : 'Fechado') + '</p>' +
-          '</div>' +
+        '<div class="day-left">' +
+          '<label class="switch" aria-label="Ativar ' + DAY_NAMES[dow] + '">' +
+            '<input type="checkbox" data-day-toggle="' + dow + '"' + (dc.open ? ' checked' : '') + '>' +
+            '<span class="switch-ui"></span>' +
+          '</label>' +
+          '<span class="day-name">' + DAY_NAMES[dow] + '</span>' +
+          '<span class="day-status">' + (dc.open ? 'Aberto' : 'Fechado') + '</span>' +
         '</div>' +
-        '<label class="switch" aria-label="Atender na ' + DAY_NAMES[i] + '">' +
-          '<input type="checkbox" data-day-toggle="' + i + '"' + (d.open ? ' checked' : '') + '>' +
-          '<span class="switch-ui" aria-hidden="true"></span>' +
-        '</label>' +
-        '<div class="day-times" data-day-times="' + i + '"' + (d.open ? '' : ' aria-hidden="true"') + '>' +
-          '<div class="time-field"><span class="time-label">Das</span><input class="time-input" type="time" data-day-start="' + i + '" value="' + esc(d.start) + '" step="1800"></div>' +
-          '<span class="time-sep">até</span>' +
-          '<div class="time-field"><span class="time-label">Até</span><input class="time-input" type="time" data-day-end="' + i + '" value="' + esc(d.end) + '" step="1800"></div>' +
+        '<div class="day-times">' +
+          '<input type="time" class="input time-input" data-day-start="' + dow + '" value="' + dc.start + '"' + (dc.open ? '' : ' disabled') + ' aria-label="Início ' + DAY_NAMES[dow] + '">' +
+          '<span class="time-sep">às</span>' +
+          '<input type="time" class="input time-input" data-day-end="' + dow + '" value="' + dc.end + '"' + (dc.open ? '' : ' disabled') + ' aria-label="Fim ' + DAY_NAMES[dow] + '">' +
         '</div>';
       daysList.appendChild(row);
     });
 
     daysList.querySelectorAll('[data-day-toggle]').forEach(function (el) {
       el.addEventListener('change', function () {
-        var idx = +el.getAttribute('data-day-toggle');
-        state.days[idx].open = !!el.checked;
-        var times = daysList.querySelector('[data-day-times="' + idx + '"]');
-        var meta = $('meta-' + idx);
-        if (times) {
-          if (el.checked) times.removeAttribute('aria-hidden');
-          else times.setAttribute('aria-hidden', 'true');
-        }
-        if (meta) meta.textContent = el.checked ? (state.days[idx].start + ' às ' + state.days[idx].end) : 'Fechado';
-        renderSummary();
+        var dow = el.getAttribute('data-day-toggle');
+        state.days[dow] = state.days[dow] || { open: false, start: '09:00', end: '18:00' };
+        state.days[dow].open = el.checked;
+        renderDays(); renderSummary(); autoSaveNotice();
       });
     });
     daysList.querySelectorAll('[data-day-start]').forEach(function (el) {
       el.addEventListener('change', function () {
-        var idx = +el.getAttribute('data-day-start');
-        state.days[idx].start = el.value || '09:00';
-        var meta = $('meta-' + idx);
-        if (meta && state.days[idx].open) meta.textContent = state.days[idx].start + ' às ' + state.days[idx].end;
+        var dow = el.getAttribute('data-day-start');
+        state.days[dow].start = el.value; autoSaveNotice();
       });
     });
     daysList.querySelectorAll('[data-day-end]').forEach(function (el) {
       el.addEventListener('change', function () {
-        var idx = +el.getAttribute('data-day-end');
-        state.days[idx].end = el.value || '18:00';
-        var meta = $('meta-' + idx);
-        if (meta && state.days[idx].open) meta.textContent = state.days[idx].start + ' às ' + state.days[idx].end;
+        var dow = el.getAttribute('data-day-end');
+        state.days[dow].end = el.value; autoSaveNotice();
       });
     });
   }
 
   function renderSlots() {
-    slotOptions.querySelectorAll('[data-slot]').forEach(function (btn) {
-      var val = +btn.getAttribute('data-slot');
-      btn.classList.toggle('is-active', val === +state.slotMinutes);
+    if (!slotOptions) return;
+    slotOptions.innerHTML = '';
+    SLOT_CHOICES.forEach(function (m) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot-opt' + (Number(state.slotMinutes) === m ? ' active' : '');
+      btn.textContent = m + ' min';
+      btn.setAttribute('aria-pressed', String(Number(state.slotMinutes) === m));
+      btn.addEventListener('click', function () {
+        state.slotMinutes = m; renderSlots(); renderSummary(); autoSaveNotice();
+      });
+      slotOptions.appendChild(btn);
     });
   }
 
   function renderBlocked() {
-    blockedList.querySelectorAll('.blocked-item').forEach(function (n) { n.remove(); });
+    if (!blockedList) return;
     var list = (state.blockedDates || []).slice().sort();
-    emptyBlocked.style.display = list.length ? 'none' : 'block';
+    blockedList.innerHTML = '';
+    if (emptyBlocked) emptyBlocked.style.display = list.length ? 'none' : 'block';
     list.forEach(function (iso) {
-      var item = document.createElement('div');
-      item.className = 'blocked-item';
-      item.innerHTML =
-        '<div class="blocked-date">' + fmtDateBR(iso) + ' <small>' + dayLabel(iso) + '</small></div>' +
-        '<button type="button" class="remove-btn" data-unblock="' + esc(iso) + '" aria-label="Remover bloqueio de ' + fmtDateBR(iso) + '">' +
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' +
-        '</button>';
-      blockedList.appendChild(item);
+      var li = document.createElement('li');
+      li.className = 'blocked-item';
+      var label = formatDateBR(iso);
+      li.innerHTML = '<span class="blocked-date">' + label + '<small>' + iso + '</small></span>' +
+        '<button type="button" class="btn-remove" data-remove-date="' + iso + '" aria-label="Remover bloqueio ' + label + '">Remover</button>';
+      blockedList.appendChild(li);
     });
-    blockedList.querySelectorAll('[data-unblock]').forEach(function (btn) {
+    blockedList.querySelectorAll('[data-remove-date]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var iso = btn.getAttribute('data-unblock');
+        var iso = btn.getAttribute('data-remove-date');
         state.blockedDates = (state.blockedDates || []).filter(function (d) { return d !== iso; });
-        renderBlocked();
-        renderSummary();
-        setFeedback(saveFeedback, 'Bloqueio removido (salve para confirmar).');
+        renderBlocked(); renderSummary(); autoSaveNotice();
       });
     });
   }
 
-  function render() {
+  function formatDateBR(iso) {
+    if (!iso) return '';
+    var p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+
+  function renderPromos() {
+    if (promoLabelInput) promoLabelInput.value = state.promoLabel || 'Promoção';
+    if (!promoList) return;
+    promoList.innerHTML = '';
+    var groups = [];
+    A.SERVICES.forEach(function (svc) {
+      if (groups.indexOf(svc.group) === -1) groups.push(svc.group);
+    });
+    groups.forEach(function (group) {
+      var g = document.createElement('div');
+      g.className = 'promo-group';
+      var title = document.createElement('p');
+      title.className = 'promo-group-title';
+      title.textContent = group;
+      g.appendChild(title);
+      A.SERVICES.filter(function (s) { return s.group === group; }).forEach(function (svc) {
+        var promo = (state.promos && state.promos[svc.id]) || { on: false, price: '' };
+        var on = !!promo.on;
+        var row = document.createElement('div');
+        row.className = 'promo-row' + (on ? ' is-on' : '');
+        row.innerHTML =
+          '<div class="promo-left">' +
+            '<label class="switch" aria-label="Ativar promoção para ' + escapeHtml(svc.name) + '">' +
+              '<input type="checkbox" data-promo-toggle="' + svc.id + '"' + (on ? ' checked' : '') + '>' +
+              '<span class="switch-ui"></span>' +
+            '</label>' +
+            '<div class="promo-meta">' +
+              '<span class="promo-name">' + escapeHtml(svc.name) + '</span>' +
+              '<span class="promo-original">de ' + A.formatBRL(svc.price) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="promo-right">' +
+            '<span class="promo-currency">R$</span>' +
+            '<input type="number" min="1" max="' + (svc.price - 1) + '" step="1" class="input promo-price" data-promo-price="' + svc.id + '" value="' + (promo.price !== undefined && promo.price !== '' && promo.price !== null ? promo.price : '') + '" placeholder="' + Math.max(1, svc.price - 10) + '"' + (on ? '' : ' disabled') + ' aria-label="Preço promocional de ' + escapeHtml(svc.name) + '">' +
+          '</div>';
+        g.appendChild(row);
+      });
+      promoList.appendChild(g);
+    });
+
+    promoList.querySelectorAll('[data-promo-toggle]').forEach(function (el) {
+      el.addEventListener('change', function () {
+        var id = el.getAttribute('data-promo-toggle');
+        state.promos = state.promos || {};
+        var cur = state.promos[id] || { on: false, price: '' };
+        cur.on = el.checked;
+        if (cur.on && (cur.price === '' || cur.price === null || cur.price === undefined)) {
+          var svc = A.getService(id);
+          if (svc) cur.price = Math.max(1, svc.price - 10);
+        }
+        state.promos[id] = cur;
+        renderPromos(); renderSummary(); autoSaveNotice();
+      });
+    });
+    promoList.querySelectorAll('[data-promo-price]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        var id = el.getAttribute('data-promo-price');
+        state.promos = state.promos || {};
+        var cur = state.promos[id] || { on: false, price: '' };
+        var v = el.value === '' ? '' : Number(el.value);
+        cur.price = v;
+        state.promos[id] = cur;
+        renderSummary(); autoSaveNotice();
+      });
+    });
+
+    if (promoLabelInput && !promoLabelInput._bound) {
+      promoLabelInput._bound = true;
+      promoLabelInput.addEventListener('input', function () {
+        state.promoLabel = promoLabelInput.value.trim() || 'Promoção';
+        autoSaveNotice();
+      });
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  var saveTimer = null;
+  function autoSaveNotice() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { doSave(true); }, 400);
+  }
+
+  function doSave(silent) {
+    var problems = validate();
+    if (problems.length) {
+      showSaveFeedback(problems[0], 'err');
+      return false;
+    }
+    // normalize promo prices
+    var promos = state.promos || {};
+    for (var id in promos) {
+      if (!Object.prototype.hasOwnProperty.call(promos, id)) continue;
+      var p = promos[id];
+      if (p && p.price !== '' && p.price !== null && p.price !== undefined) p.price = Number(p.price);
+      if (p && !p.on) { /* keep price but inactive */ }
+    }
+    state.promos = promos;
+    A.save(state);
+    showSaveFeedback(silent ? 'Salvo automaticamente neste aparelho.' : 'Configuração salva! O agendamento do site já vai usar esses horários e promoções.', 'ok');
     renderSummary();
-    renderDays();
-    renderSlots();
-    renderBlocked();
+    return true;
+  }
+
+  function validate() {
+    var errs = [];
+    for (var k in state.days) {
+      var dc = state.days[k];
+      if (dc && dc.open) {
+        if (!dc.start || !dc.end) errs.push('Defina início e fim para todos os dias abertos.');
+        else if (dc.start >= dc.end) errs.push('O horário de início deve ser menor que o de fim (' + DAY_NAMES[Number(k)] + ').');
+      }
+    }
+    var promos = state.promos || {};
+    for (var id in promos) {
+      if (!Object.prototype.hasOwnProperty.call(promos, id)) continue;
+      var p = promos[id];
+      if (p && p.on) {
+        var svc = A.getService(id);
+        var price = Number(p.price);
+        if (!svc) continue;
+        if (!isFinite(price) || price <= 0) errs.push('Defina um preço promocional válido para ' + svc.name + '.');
+        else if (price >= svc.price) errs.push('O preço promocional de ' + svc.name + ' deve ser menor que R$ ' + svc.price + '.');
+      }
+    }
+    return errs.length ? [errs[0]] : [];
+  }
+
+  function showSaveFeedback(msg, type) {
+    if (!saveFeedback) return;
+    saveFeedback.textContent = msg;
+    saveFeedback.className = 'feedback show ' + (type || 'ok');
   }
 
   // Login
-  function doLogin() {
-    var pin = (pinInput.value || '').trim();
+  if (btnLogin) btnLogin.addEventListener('click', function () {
     var cfg = A.load();
-    if (!pin) { setFeedback(loginFeedback, 'Digite o PIN.', false); pinInput.focus(); return; }
-    if (pin !== String(cfg.pin)) { setFeedback(loginFeedback, 'PIN incorreto.', false); pinInput.focus(); return; }
-    state = cfg;
-    setAuthed(true);
-    showPanel();
-  }
-  btnLogin.addEventListener('click', doLogin);
-  pinInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); doLogin(); } });
-  togglePin.addEventListener('click', function () {
+    var pin = (pinInput && pinInput.value || '').trim();
+    if (!pin) { showLogin('Digite o PIN.', 'err'); return; }
+    if (pin === String(cfg.pin)) { setAuthed(true); state = cfg; showPanel(); }
+    else { showLogin('PIN incorreto. Tente novamente.', 'err'); }
+  });
+  if (pinInput) pinInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); btnLogin && btnLogin.click(); } });
+  if (togglePin) togglePin.addEventListener('click', function () {
+    if (!pinInput) return;
     var show = pinInput.type === 'password';
     pinInput.type = show ? 'text' : 'password';
-    togglePin.setAttribute('aria-label', show ? 'Ocultar PIN' : 'Mostrar PIN');
+    togglePin.setAttribute('aria-pressed', String(show));
+    togglePin.textContent = show ? 'Ocultar' : 'Mostrar';
   });
-  btnLogout.addEventListener('click', function () {
-    setAuthed(false);
-    showLogin();
-  });
-
-  // Slots
-  slotOptions.querySelectorAll('[data-slot]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.slotMinutes = +btn.getAttribute('data-slot');
-      renderSlots();
-      renderSummary();
-    });
-  });
+  if (btnLogout) btnLogout.addEventListener('click', function () { setAuthed(false); state = null; showLogin('Você saiu do painel.', 'ok'); });
 
   // Block date
-  function addBlocked() {
-    var iso = blockDateInput.value;
-    if (!iso) { setFeedback(saveFeedback, 'Escolha uma data para bloquear.', false); blockDateInput.focus(); return; }
+  if (btnBlockDate) btnBlockDate.addEventListener('click', function () {
+    var iso = blockDateInput && blockDateInput.value;
+    if (!iso) { showSaveFeedback('Escolha uma data para bloquear.', 'err'); return; }
     state.blockedDates = state.blockedDates || [];
-    if (state.blockedDates.indexOf(iso) !== -1) {
-      setFeedback(saveFeedback, 'Essa data já está bloqueada.', false);
-      return;
-    }
-    state.blockedDates.push(iso);
-    blockDateInput.value = '';
-    renderBlocked();
-    renderSummary();
-    setFeedback(saveFeedback, 'Data bloqueada (salve para confirmar).', true);
-  }
-  btnBlockDate.addEventListener('click', addBlocked);
-
-  // Save
-  btnSave.addEventListener('click', function () {
-    // sanity: start < end
-    for (var i = 0; i < 7; i++) {
-      var d = state.days[i];
-      if (d && d.open && d.start >= d.end) {
-        setFeedback(saveFeedback, 'No dia ' + DAY_NAMES[i] + ', o horário inicial deve ser menor que o final.', false);
-        return;
-      }
-    }
-    A.save(state);
-    setFeedback(saveFeedback, 'Alterações salvas com sucesso.', true);
+    if (state.blockedDates.indexOf(iso) === -1) state.blockedDates.push(iso);
+    if (blockDateInput) blockDateInput.value = '';
+    renderBlocked(); renderSummary(); autoSaveNotice();
   });
 
-  // PIN change
-  btnSavePin.addEventListener('click', function () {
-    var np = (newPinInput.value || '').trim();
-    if (!/^\d{4,8}$/.test(np)) { setFeedback(pinFeedback, 'Use um PIN de 4 a 8 números.', false); return; }
-    state.pin = np;
-    A.save(state);
-    newPinInput.value = '';
-    setFeedback(pinFeedback, 'PIN atualizado.', true);
+  // Save
+  if (btnSave) btnSave.addEventListener('click', function () { doSave(false); });
+
+  // Reset
+  if (btnReset) btnReset.addEventListener('click', function () {
+    if (!confirm('Restaurar os horários, bloqueios e promoções padrão?')) return;
+    state = A.reset();
+    render();
+    showSaveFeedback('Configuração padrão restaurada.', 'ok');
   });
 
   // Export
-  btnExport.addEventListener('click', async function () {
-    var text = JSON.stringify(state, null, 2);
-    try {
-      await navigator.clipboard.writeText(text);
-      setFeedback(saveFeedback, 'Backup copiado.', true);
-    } catch (e) {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); setFeedback(saveFeedback, 'Backup copiado.', true); }
-      catch (err) { setFeedback(saveFeedback, 'Não foi possível copiar.', false); }
-      document.body.removeChild(ta);
+  if (btnExport) btnExport.addEventListener('click', function () {
+    var data = JSON.stringify(state, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data).then(function () { showSaveFeedback('Backup copiado para a área de transferência.', 'ok'); });
+    } else {
+      window.prompt('Copie o backup:', data);
     }
   });
 
-  // Reset
-  btnReset.addEventListener('click', function () {
-    if (!confirm('Restaurar configurações padrão? Isso remove bloqueios e horários personalizados.')) return;
-    state = A.reset();
-    render();
-    setFeedback(saveFeedback, 'Configuração padrão restaurada.', true);
+  // PIN change
+  if (btnSavePin) btnSavePin.addEventListener('click', function () {
+    var v = (newPinInput && newPinInput.value || '').trim();
+    if (v.length < 4) { pinFeedback.textContent = 'O PIN deve ter pelo menos 4 dígitos.'; pinFeedback.className = 'feedback show err'; return; }
+    state.pin = v;
+    A.save(state);
+    if (newPinInput) newPinInput.value = '';
+    pinFeedback.textContent = 'PIN atualizado neste aparelho.'; pinFeedback.className = 'feedback show ok';
   });
 
-  // Min date for blocking = today
-  (function () {
+  // Set min for blockDate = today
+  (function setMinDate() {
+    if (!blockDateInput) return;
     var d = new Date();
     var pad = function (n) { return String(n).padStart(2, '0'); };
     var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    if (blockDateInput) blockDateInput.min = today;
+    blockDateInput.min = today;
   })();
 
   // SW

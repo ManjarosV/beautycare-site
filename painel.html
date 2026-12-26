@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,ital,wght@9..144,500;9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/painel.css?v=20260410v">
+  <link rel="stylesheet" href="css/painel.css?v=20260410p3">
 </head>
 <body>
   <div class="app" id="app">
@@ -87,6 +87,10 @@
             <p class="summary-label">Bloqueios</p>
             <p class="summary-value" id="sumBlocked">—</p>
           </div>
+          <div class="summary-card">
+            <p class="summary-label">Promoções</p>
+            <p class="summary-value" id="sumPromos">—</p>
+          </div>
         </section>
 
         <section class="card">
@@ -114,6 +118,22 @@
             <button type="button" class="chip" data-slot="60">1 hora</button>
             <button type="button" class="chip" data-slot="90">1h30</button>
           </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Promoções</p>
+              <h2 class="card-title">Preços promocionais</h2>
+              <p class="card-desc">Ative uma promoção e defina o preço promocional. No site, o valor aparece destacado para as clientes (com o preço original riscado).</p>
+            </div>
+          </div>
+          <div class="promo-global">
+            <label class="label" for="promoLabelInput">Nome da promoção (aparece no destaque)</label>
+            <input id="promoLabelInput" class="input" type="text" maxlength="28" placeholder="Ex.: Promoção da semana">
+          </div>
+          <div class="promo-list" id="promoList"></div>
+          <p class="hint" style="margin-top:10px">Dica: deixe desativado ou com preço vazio para remover a promoção daquele serviço.</p>
         </section>
 
         <section class="card">
@@ -186,7 +206,7 @@
     </main>
   </div>
 
-  <script src="js/agenda-config.js?v=20260410v"></script>
-  <script src="js/painel.js?v=20260410v"></script>
+  <script src="js/agenda-config.js?v=20260410p3"></script>
+  <script src="js/painel.js?v=20260410p3"></script>
 </body>
 </html>

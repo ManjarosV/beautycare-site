@@ -18,12 +18,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260410v">
-  <link rel="stylesheet" href="css/efeitos.css?v=20260410v">
+  <link rel="stylesheet" href="css/style.css?v=20260410p3">
+  <link rel="stylesheet" href="css/efeitos.css?v=20260410p3">
   <script>document.documentElement.classList.add('fx');</script>
 </head>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <body class="page-internal page-sobrancelhas">
+<body class="page-internal page-sobrancelhas">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="header" id="siteHeader">
@@ -61,93 +61,112 @@
             <a class="btn primary" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20sobrancelhas%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar no WhatsApp</a>
             <a class="btn ghost" href="#design">Ver serviços e valores</a>
           </div>
+          <nav class="page-quick-links fx-hero" style="--d:.28s" aria-label="Serviços desta página">
+            <a class="pill-link" href="#design">Sobrancelha feminina</a>
+            <a class="pill-link" href="#brow">Brow Lamination</a>
+            <a class="pill-link" href="#spa-labios">Spa dos lábios + buço</a>
+            <a class="pill-link" href="#masculino">Masculino</a>
+          </nav>
           <a class="back-link" href="index.html">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Voltar para o início
           </a>
         </div>
+        <div class="page-hero-media fx-hero-media" style="--d:.14s">
+          <img src="img/servico-sobrancelhas.jpg" alt="Sobrancelhas com design natural no Studio Sarah Novaes Beauty" loading="eager" decoding="async" fetchpriority="high">
+        </div>
       </div>
     </section>
 
     <section class="section" id="design">
-      <div class="container detail-split">
-        <div class="detail-media fx-reveal">
-          <img src="img/sobrancelhas-design.jpg" alt="Design de sobrancelhas com acabamento natural e harmonia no olhar" loading="lazy" decoding="async">
-        </div>
-        <div class="detail-copy fx-reveal">
-          <p class="eyebrow">Design personalizado</p>
-          <h2 class="section-title">Harmonia que<br><span class="title-accent">valoriza seu olhar.</span></h2>
-          <p class="section-lead">O design é feito respeitando o formato do seu rosto e o seu estilo. Resultado natural, limpo e com a medida certa para você.</p>
-          <ul class="check-list">
-            <li>Mapeamento e design personalizado</li>
-            <li>Opção com henna ou sem henna</li>
-            <li>Acabamento natural e harmonioso</li>
-          </ul>
-
-          <div class="price-box">
-            <p class="price-box-title">Valores</p>
-            <ul class="price-list">
-              <li class="price-row"><span>Design de sobrancelha c/ henna</span><strong>R$ 50</strong></li>
-              <li class="price-row"><span>Design s/ henna</span><strong>R$ 40</strong></li>
-            </ul>
+      <div class="container">
+        <div class="section-head section-head-row fx-reveal">
+          <div>
+            <p class="eyebrow">Sobrancelha feminina</p>
+            <h2 class="section-title">Cada serviço com <span class="title-accent">nome e valor.</span></h2>
           </div>
-
-          <a class="btn primary" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Design%20de%20Sobrancelha%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar design</a>
+          <p class="section-lead">Escolha o serviço, veja o valor e agende pelo WhatsApp. Atendimento feminino em área própria.</p>
+        </div>
+        <div class="promo-banner" id="promoBanner" hidden aria-live="polite"></div>
+        <div class="catalog-grid catalog-grid--three fx-stagger">
+          <article class="catalog-card fx-item" data-service-id="design-sem-henna">
+            <figure class="catalog-card-media"><img src="img/sobrancelhas-design.jpg" alt="Design de sobrancelha simples (sem henna)" loading="lazy" decoding="async"></figure>
+            <div class="catalog-card-body">
+              <p class="catalog-card-name">Design de sobrancelha simples</p>
+              <p class="catalog-card-note">Sem henna</p>
+              <p class="catalog-card-price"><strong data-price>R$ 20</strong></p>
+            </div>
+          </article>
+          <article class="catalog-card fx-item" data-service-id="design-henna">
+            <figure class="catalog-card-media"><img src="img/servico-sobrancelhas.jpg" alt="Design de sobrancelha com henna" loading="lazy" decoding="async"></figure>
+            <div class="catalog-card-body">
+              <p class="catalog-card-name">Design de sobrancelha com henna</p>
+              <p class="catalog-card-note">Com henna</p>
+              <p class="catalog-card-price"><strong data-price>R$ 50</strong></p>
+            </div>
+          </article>
+          <article class="catalog-card fx-item" data-service-id="brow-lamination">
+            <figure class="catalog-card-media"><img src="img/sobrancelhas-brow-lamination.jpg" alt="Brow Lamination" loading="lazy" decoding="async"></figure>
+            <div class="catalog-card-body">
+              <p class="catalog-card-name">Brow Lamination</p>
+              <p class="catalog-card-note">Fios alinhados e definidos</p>
+              <p class="catalog-card-price"><strong data-price>R$ 100</strong></p>
+            </div>
+          </article>
+          <article class="catalog-card fx-item" data-service-id="spa-labios-buco">
+            <figure class="catalog-card-media"><img src="img/sobrancelhas-spa-labios.jpg" alt="Spa dos lábios + buço" loading="lazy" decoding="async"></figure>
+            <div class="catalog-card-body">
+              <p class="catalog-card-name">Spa dos lábios + buço</p>
+              <p class="catalog-card-note">Hidratação e renovação</p>
+              <p class="catalog-card-price"><strong data-price>R$ 50</strong></p>
+            </div>
+          </article>
+        </div>
+        <div class="catalog-panel-cta">
+          <a class="btn primary" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20sobrancelha." target="_blank" rel="noopener">Agendar no WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="brow">
-      <div class="container detail-split reverse">
-        <div class="detail-media fx-reveal">
-          <img src="img/sobrancelhas-brow-lamination.jpg" alt="Procedimento de brow lamination com fios alinhados" loading="lazy" decoding="async">
-        </div>
-        <div class="detail-copy fx-reveal">
-          <p class="eyebrow">Brow Lamination</p>
-          <h2 class="section-title">Fios alinhados,<br><span class="title-accent">olhar expressivo.</span></h2>
-          <p class="section-lead">A brow lamination alinha e disciplina os fios, deixando as sobrancelhas mais cheias, definidas e com aspecto natural por mais tempo.</p>
-          <ul class="check-list">
-            <li>Alinhamento e definição dos fios</li>
-            <li>Visual mais cheio e elegante</li>
-            <li>Praticidade para o dia a dia</li>
-          </ul>
-
-          <div class="price-box">
-            <p class="price-box-title">Valor</p>
-            <ul class="price-list">
-              <li class="price-row"><span>Brow Lamination</span><strong>R$ 100</strong></li>
-            </ul>
+    <section class="section section-soft" id="masculino">
+      <div class="container">
+        <div class="section-head section-head-row fx-reveal">
+          <div>
+            <p class="eyebrow">Área masculina</p>
+            <h2 class="section-title">Serviços masculinos, <span class="title-accent">separados pra você.</span></h2>
           </div>
-
-          <a class="btn primary" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Brow%20Lamination%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar brow lamination</a>
+          <p class="section-lead">Sobrancelha, mão e pé com atendimento próprio. Valores claros e agendamento pelo WhatsApp.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="spa-labios">
-      <div class="container detail-split">
-        <div class="detail-media fx-reveal">
-          <img src="img/sobrancelhas-spa-labios.jpg" alt="Resultado delicado de cuidados no studio, com foco em beleza natural" loading="lazy" decoding="async">
+        <div class="catalog-masc-grid fx-stagger">
+          <article class="catalog-masc-card fx-item" data-service-id="sobrancelha-masc">
+            <div class="catalog-masc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M3 14c2-1 4-4 6-7 1-1.5 2-2 3-2s2 .5 3 2c2 3 4 6 6 7-2 2-5 4-9 4s-7-2-9-4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 13c1.5.8 3.2 1.2 5 1.2s3.5-.4 5-1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <div class="catalog-masc-body">
+              <p class="catalog-card-name">Sobrancelha masculina</p>
+              <p class="catalog-card-note">Design simples (sem henna)</p>
+              <p class="catalog-card-price"><strong data-price>R$ 20</strong></p>
+            </div>
+            <a class="catalog-masc-action" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20sobrancelha%20masculina%20(design%20simples)." target="_blank" rel="noopener">Agendar</a>
+          </article>
+          <article class="catalog-masc-card fx-item" data-service-id="unha-mao-masc">
+            <div class="catalog-masc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M8 13V5.5a1.5 1.5 0 1 1 3 0V12m0-5.5a1.5 1.5 0 1 1 3 0V12m0-4.5a1.5 1.5 0 1 1 3 0V13m-9 0 1.2 4.2c.4 1.6 1.9 2.8 3.6 2.8H14a3 3 0 0 0 3-3v-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="catalog-masc-body">
+              <p class="catalog-card-name">Unha da mão (masculino)</p>
+              <p class="catalog-card-note">Manicure masculina</p>
+              <p class="catalog-card-price"><strong data-price>R$ 20</strong></p>
+            </div>
+            <a class="catalog-masc-action" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20manicure%20masculina." target="_blank" rel="noopener">Agendar</a>
+          </article>
+          <article class="catalog-masc-card fx-item" data-service-id="unha-pe-masc">
+            <div class="catalog-masc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 4c-2 0-4 1.5-4 4 0 1.2.4 2.2 1.2 3l-.7 5.5c-.1 1 .7 1.9 1.7 1.9h3.6c1 0 1.8-.9 1.7-1.9L14.8 11c.8-.8 1.2-1.8 1.2-3 0-2.5-2-4-4-4Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div class="catalog-masc-body">
+              <p class="catalog-card-name">Unha do pé (masculino)</p>
+              <p class="catalog-card-note">Pedicure masculina</p>
+              <p class="catalog-card-price"><strong data-price>R$ 35</strong></p>
+            </div>
+            <a class="catalog-masc-action" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20pedicure%20masculina." target="_blank" rel="noopener">Agendar</a>
+          </article>
         </div>
-        <div class="detail-copy fx-reveal">
-          <p class="eyebrow">Spa dos lábios + buço</p>
-          <h2 class="section-title">Cuidado suave que<br><span class="title-accent">renova.</span></h2>
-          <p class="section-lead">Um momento de autocuidado para hidratar, renovar e deixar os lábios macios e com aspecto saudável — com o buço alinhado no mesmo atendimento.</p>
-          <ul class="check-list">
-            <li>Hidratação e renovação dos lábios</li>
-            <li>Sensação de maciez e bem-estar</li>
-            <li>Finalização delicada com cuidado no buço</li>
-          </ul>
-
-          <div class="price-box">
-            <p class="price-box-title">Valor</p>
-            <ul class="price-list">
-              <li class="price-row"><span>Spa dos lábios + buço</span><strong>R$ 50</strong></li>
-            </ul>
-          </div>
-
-          <a class="btn primary" href="https://wa.me/5562992448234?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20Spa%20dos%20L%C3%A1bios%20%2B%20Bu%C3%A7o%20no%20Studio%20Sarah%20Novaes%20Beauty." target="_blank" rel="noopener">Agendar spa dos lábios</a>
-        </div>
+        <p class="catalog-masc-note">* Não realizamos design de sobrancelha com henna na área masculina.</p>
       </div>
     </section>
 
@@ -240,7 +259,8 @@
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
 
-  <script src="js/script.js?v=20260410v"></script>
-  <script src="js/efeitos.js?v=20260410v"></script>
+  <script src="js/agenda-config.js?v=20260410p3"></script>
+  <script src="js/script.js?v=20260410p3"></script>
+  <script src="js/efeitos.js?v=20260410p3"></script>
 </body>
 </html>

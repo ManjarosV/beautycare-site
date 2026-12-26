@@ -1,8 +1,29 @@
-/* Configuração de disponibilidade - Studio Sarah Novaes Beauty
-   Fonte: localStorage (editado pelo painel). Usado pelo index (agendamento) e pelo painel. */
+/* Configuração do Studio Sarah Novaes Beauty
+   Fonte: localStorage (editado pelo painel). Usado pelo site (agendamento + promoções) e pelo painel. */
 (function (root) {
   'use strict';
   var KEY = 'sn_beauty_config_v1';
+
+  var SERVICES = [
+    { id: 'vol-brasileiro',    name: 'Volume brasileiro',              price: 110, group: 'Cílios' },
+    { id: 'mega-brasileiro',   name: 'Mega brasileiro',                price: 130, group: 'Cílios' },
+    { id: 'vol-egipcio',       name: 'Volume egípcio',                 price: 120, group: 'Cílios' },
+    { id: 'efeito-fox',        name: 'Efeito fox',                     price: 130, group: 'Cílios' },
+    { id: 'vol-glamour',       name: 'Volume glamour',                 price: 130, group: 'Cílios' },
+    { id: 'vol-luxo',          name: 'Volume luxo',                    price: 140, group: 'Cílios' },
+    { id: 'efeito-sereia',     name: 'Efeito sereia',                  price: 120, group: 'Cílios' },
+    { id: 'lash-lifting',      name: 'Lash lifting',                   price: 100, group: 'Cílios' },
+    { id: 'design-henna',      name: 'Design de sobrancelha c/ henna', price: 50,  group: 'Sobrancelhas' },
+    { id: 'design-sem-henna',  name: 'Design de sobrancelha simples',  price: 20,  group: 'Sobrancelhas' },
+    { id: 'brow-lamination',   name: 'Brow Lamination',                price: 100, group: 'Sobrancelhas' },
+    { id: 'spa-labios-buco',   name: 'Spa dos lábios + buço',          price: 50,  group: 'Sobrancelhas' },
+    { id: 'manicure',          name: 'Manicure (mão)',                 price: 20,  group: 'Unhas' },
+    { id: 'pedicure',          name: 'Pedicure (pé)',                  price: 35,  group: 'Unhas' },
+    { id: 'sobrancelha-masc',  name: 'Sobrancelha masculina (simples)',price: 20,  group: 'Masculino' },
+    { id: 'unha-mao-masc',     name: 'Unha da mão (masculino)',        price: 20,  group: 'Masculino' },
+    { id: 'unha-pe-masc',      name: 'Unha do pé (masculino)',         price: 35,  group: 'Masculino' }
+  ];
+
   var DEFAULT = {
     pin: '1234',
     slotMinutes: 30,
@@ -16,7 +37,9 @@
       5: { open: true,  start: '09:00', end: '18:00' },
       6: { open: true,  start: '09:00', end: '14:00' }
     },
-    blockedDates: [] // ISO 'YYYY-MM-DD'
+    blockedDates: [], // ISO 'YYYY-MM-DD'
+    promoLabel: 'Promoção',
+    promos: {} // { [serviceId]: { on: bool, price: number } }
   };
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
@@ -85,9 +108,32 @@
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   }
 
+  function getService(id) {
+    for (var i = 0; i < SERVICES.length; i++) { if (SERVICES[i].id === id) return SERVICES[i]; }
+    return null;
+  }
+  function formatBRL(v) { return 'R$ ' + Number(v).toFixed(0).replace('.', ','); }
+  function getPromo(cfg, id) {
+    var p = (cfg && cfg.promos && cfg.promos[id]) || null;
+    var svc = getService(id);
+    if (!p || !p.on || !svc) return null;
+    var price = Number(p.price);
+    if (!isFinite(price) || price < 0 || price >= svc.price) return null;
+    return { id: id, price: price, original: svc.price, label: (cfg.promoLabel || 'Promoção'), name: svc.name };
+  }
+  function activePromos(cfg) {
+    var out = [];
+    for (var i = 0; i < SERVICES.length; i++) {
+      var pr = getPromo(cfg, SERVICES[i].id);
+      if (pr) out.push(pr);
+    }
+    return out;
+  }
+
   root.SNAgenda = {
-    KEY: KEY, DEFAULT: DEFAULT, load: load, save: save, reset: reset,
+    KEY: KEY, DEFAULT: DEFAULT, SERVICES: SERVICES, load: load, save: save, reset: reset,
     isDateBlocked: isDateBlocked, isDateOpen: isDateOpen, slotsForDate: slotsForDate,
-    dayConfig: dayConfig, todayISO: todayISO
+    dayConfig: dayConfig, todayISO: todayISO,
+    getService: getService, getPromo: getPromo, activePromos: activePromos, formatBRL: formatBRL
   };
 })(window);
