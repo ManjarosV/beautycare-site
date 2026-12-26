@@ -17,11 +17,11 @@
     { id: 'design-sem-henna',  name: 'Design de sobrancelha simples',  price: 20,  group: 'Sobrancelhas' },
     { id: 'brow-lamination',   name: 'Brow Lamination',                price: 100, group: 'Sobrancelhas' },
     { id: 'spa-labios-buco',   name: 'Spa dos lábios + buço',          price: 50,  group: 'Sobrancelhas' },
-    { id: 'manicure',          name: 'Manicure (mão)',                 price: 20,  group: 'Unhas' },
-    { id: 'pedicure',          name: 'Pedicure (pé)',                  price: 35,  group: 'Unhas' },
-    { id: 'sobrancelha-masc',  name: 'Sobrancelha masculina (simples)',price: 20,  group: 'Masculino' },
+      { id: 'manicure',          name: 'Manicure (m?o)',                 price: 140, group: 'Unhas' },
+    { id: 'pedicure',          name: 'Pedicure (p?)',                  price: 140, group: 'Unhas' },
+  { id: 'sobrancelha-masc',  name: 'Sobrancelha masculina (simples)',price: 20,  group: 'Masculino' },
     { id: 'unha-mao-masc',     name: 'Unha da mão (masculino)',        price: 20,  group: 'Masculino' },
-    { id: 'unha-pe-masc',      name: 'Unha do pé (masculino)',         price: 35,  group: 'Masculino' }
+    { id: 'unha-pe-masc',      name: 'Unha do p? (masculino)',         price: 35,  group: 'Masculino' }
   ];
 
   var DEFAULT = {
